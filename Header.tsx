@@ -1,13 +1,11 @@
-import React, { useState } from 'react'
-import { MailIcon, MenuIcon, PhoneIcon, XIcon } from 'lucide-react'
+import React from 'react'
+import { MailIcon, PhoneIcon } from 'lucide-react'
 
 import { BRAND, EMAILS, ESTIMATE_HREF, MENU, PHONES } from '../data'
 import { BrandMark } from './BrandMark'
 import { Messengers } from './Messengers'
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
   return (
     <>
       <header className="border-b border-bone/10 bg-coal">
@@ -55,57 +53,20 @@ export function Header() {
           </div>
         </div>
       </header>
-
       <nav className="sticky top-0 z-50 border-b border-bone/10 bg-night/95 backdrop-blur" aria-label="Основное меню">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 sm:px-8 lg:justify-center lg:px-12">
-          {/* Кнопка бургер-меню для телефонов и планшетов */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="flex items-center gap-2.5 py-3.5 font-serif text-lg text-bone transition-colors hover:text-ember lg:hidden"
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? (
-              <XIcon className="h-5 w-5 text-ember" aria-hidden="true" />
-            ) : (
-              <MenuIcon className="h-5 w-5 text-ember" aria-hidden="true" />
-            )}
-            <span>Разделы каталога</span>
-          </button>
-
-          {/* Десктопное меню (скрыто на мобильных) */}
-          <div className="hidden lg:flex lg:items-center lg:justify-center">
-            {MENU.map((item, index) => (
-              <React.Fragment key={item.label}>
-                {index > 0 && <span className="px-5 text-ash/50" aria-hidden="true">·</span>}
-                <a
-                  href={item.href}
-                  className="whitespace-nowrap py-4 font-serif text-lg text-bone/85 transition-colors duration-200 ease-out-strong hover:text-ember"
-                >
-                  {item.label}
-                </a>
-              </React.Fragment>
-            ))}
-          </div>
+        <div className="no-scrollbar mx-auto flex max-w-[1400px] items-center overflow-x-auto px-5 sm:px-8 lg:justify-center lg:px-12">
+          {MENU.map((item, index) => (
+            <React.Fragment key={item.label}>
+              {index > 0 && <span className="px-3 text-ash/50 lg:px-5" aria-hidden="true">·</span>}
+              <a
+                href={item.href}
+                className="whitespace-nowrap py-4 font-serif text-lg text-bone/85 transition-colors duration-200 ease-out-strong hover:text-ember"
+              >
+                {item.label}
+              </a>
+            </React.Fragment>
+          ))}
         </div>
-
-        {/* Выпадающий список для телефонов */}
-        {mobileMenuOpen && (
-          <div className="border-t border-bone/10 bg-coal px-5 py-3 lg:hidden">
-            <div className="flex flex-col divide-y divide-bone/10">
-              {MENU.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-3 font-serif text-lg text-bone/90 transition-colors hover:text-ember"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
       </nav>
     </>
   )
